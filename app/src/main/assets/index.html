@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أذكر وذكر</title>
+<meta name="claude:search" content="تطبيق أذكار الصباح والمساء والرقية الشرعية للاستخدام اليومي، بنصوص من القرآن والسنة مع المصدر وعدّاد لكل ذكر، بدون صوتيات، مع سبحة إلكترونية حرة للتسبيحات العامة. يشبه حصن المسلم.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2a2418;--mute:#7a6f58;--acc:#1f6b52;--acc2:#e3efe9;--line:#e4dccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--card:#1c2225;--ink:#ece6d6;--mute:#a39a84;--acc:#5fc4a0;--acc2:#1f3a31;--line:#2d3639;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181a;--card:#1c2225;--ink:#ece6d6;--mute:#a39a84;--acc:#5fc4a0;--acc2:#1f3a31;--line:#2d3639;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;line-height:2}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;text-align:center;margin:8px 0 2px;color:var(--acc)}
+.sub{text-align:center;color:var(--mute);font-size:.95rem;margin-bottom:12px}
+.tabs{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:1;font:inherit;font-size:1.05rem;padding:6px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+.bar{height:8px;background:var(--acc2);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.prog{font-size:.9rem;color:var(--mute);text-align:center;margin-bottom:10px}
+.note{background:var(--acc2);border-radius:10px;padding:8px 14px;font-size:.95rem;margin-bottom:12px;line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.done{opacity:.55}
+.ttl{font-size:.95rem;color:var(--acc);font-weight:700}
+.txt{font-size:1.4rem;line-height:2.2;margin:6px 0}
+.src{font-size:.85rem;color:var(--mute)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.cnt{font:inherit;font-size:1.1rem;min-width:110px;padding:6px 14px;border:0;border-radius:999px;background:var(--acc);color:var(--bg);cursor:pointer;font-weight:700}
+.card.done .cnt{background:var(--acc2);color:var(--acc)}
+.foot{text-align:center;margin:18px 0 28px;color:var(--mute);font-size:.85rem}
+.foot button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer;margin:4px}
+:root{--g1:#1f6b52;--g2:#0f3d4a;--gold:#c9a24b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#1d5a47;--g2:#0e2a33;--gold:#d8b45e}}
+:root[data-theme="dark"]{--g1:#1d5a47;--g2:#0e2a33;--gold:#d8b45e}
+body{background:radial-gradient(circle at 50% -10%,var(--acc2),var(--bg) 55%) fixed,var(--bg)}
+main{padding:0 14px 110px}
+.hero{margin:0 -14px 14px;padding:22px 16px 26px;text-align:center;color:#fff;background:linear-gradient(145deg,var(--g1),var(--g2));border-radius:0 0 28px 28px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.hero h1{color:#fff;font-size:1.45rem;margin:4px 0}
+.hero .sub{color:rgba(255,255,255,.8);margin:0}
+.moon{font-size:2.4rem;line-height:1.3}
+.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;max-width:720px;margin:0 auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.1)}
+.tabs button{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;font-size:.85rem;line-height:1.4;padding:4px 2px;color:var(--mute)}
+.tabs button b{font-size:1.4rem;font-weight:400;filter:grayscale(1);opacity:.7}
+.tabs button.on{background:var(--acc2);color:var(--acc);border-radius:14px}
+.tabs button.on b{filter:none;opacity:1}
+.card{border:0;border-inline-start:4px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.07);border-radius:16px}
+.cnt{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.card.done .cnt{background:var(--acc2);color:var(--acc);box-shadow:none}
+.bar{height:10px}
+.bar i{background:linear-gradient(90deg,var(--g1),var(--gold))}
+.tsb{text-align:center}
+.chips,.tg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.chip{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:2px 12px;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.zk{font-size:1.8rem;color:var(--acc);font-weight:700;margin:10px 0 0}
+.tw{position:relative;width:min(280px,80vw);aspect-ratio:1;margin:12px auto}
+.tw svg{position:absolute;inset:0;width:100%;height:100%}
+.rb{fill:none;stroke:var(--acc2);stroke-width:6}
+.rp{fill:none;stroke:var(--gold);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .2s}
+.tap{position:absolute;inset:11%;border-radius:50%;border:0;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%,var(--g1),var(--g2));box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 2px 6px rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
+.tap:active{transform:scale(.96)}
+.num{font-size:4rem;line-height:1.1;font-weight:700}
+.of{font-size:1rem;opacity:.8}
+.tot{color:var(--mute);margin:6px 0}
+body{font-size:calc(1.1rem*var(--fs,1))}
+.txt{font-size:calc(1.8rem*var(--fs,1));line-height:2.15}
+.ttl{font-size:calc(1.2rem*var(--fs,1))}
+.src{font-size:calc(1rem*var(--fs,1));line-height:1.8}
+.note{font-size:calc(1.05rem*var(--fs,1))}
+.cnt{font-size:1.25rem;min-width:130px}
+.grp{font-size:1.25rem;font-weight:700;color:var(--gold);margin:20px 4px 8px;display:flex;align-items:center;gap:10px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.tp{background:var(--card);border-radius:26px;padding:16px 14px 14px;box-shadow:0 6px 22px rgba(0,0,0,.1);border-top:4px solid var(--gold)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip .chip{white-space:nowrap;flex:none;font-size:1.15rem;padding:3px 14px}
+.zk{font-size:calc(2.5rem*var(--fs,1));line-height:1.9;color:var(--acc);font-weight:700;margin-top:6px}
+.zs{min-height:1.8em}
+.tw{width:min(300px,78vw)}
+.num{font-size:4.6rem}
+.of{font-size:1.15rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px auto 14px;max-width:340px}
+.seg button{flex:1;font:inherit;font-size:1.15rem;border:0;background:transparent;color:var(--ink);padding:4px 0;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--bg)}
+.tfoot{display:flex;justify-content:space-between;align-items:center;font-size:1.15rem;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.tfoot b{color:var(--acc);font-size:1.5rem}
+.chip{font-size:1.1rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="moon" id="moon">☀️</div><h1>أذكر وذكر</h1><div class="sub">أذكار الصباح والمساء • الرقية الشرعية • السبحة</div></header>
+<div class="tabs" id="tabs"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="prog" id="prog"></div>
+<div id="note"></div>
+<div id="list"></div>
+<div class="foot">
+<button onclick="setFs(.1)">A+</button><button onclick="setFs(-.1)">A−</button><button id="reset">إعادة تعيين هذا القسم</button><button id="theme">الوضع الليلي / النهاري</button>
+<div>يتجدد العدّاد تلقائيًا كل يوم. راجع النصوص القرآنية على المصحف عند الحاجة.</div>
+</div>
+</main>
+<script>
+const Q={
+kursi:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+ikh:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+fal:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+nas:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
+fat:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ',
+baq:'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ'
+};
+const D=m=>[
+{id:'k',t:'آية الكرسي',x:Q.kursi,c:1,s:'البقرة: 255 — من قالها حين يصبح أُجير من الجن حتى يمسي، وحين يمسي حتى يصبح (النسائي في عمل اليوم والليلة، وصححه الألباني)'},
+{id:'i',t:'سورة الإخلاص',x:Q.ikh,c:3,s:'أبو داود والترمذي — تكفيك من كل شيء'},
+{id:'f',t:'سورة الفلق',x:Q.fal,c:3,s:'أبو داود والترمذي — تكفيك من كل شيء'},
+{id:'n',t:'سورة الناس',x:Q.nas,c:3,s:'أبو داود والترمذي — تكفيك من كل شيء'},
+{id:'a',t:m?'دعاء الصباح':'دعاء المساء',c:1,s:'مسلم',
+x:`${m?'أَصْبَحْنَا وَأَصْبَحَ':'أَمْسَيْنَا وَأَمْسَى'} الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي ${m?'هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ':'هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا'}، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي ${m?'هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ':'هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا'}، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ`},
+{id:'b',t:'اللهم بك',c:1,s:'الترمذي، وحسّنه الألباني',
+x:m?'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ':'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ'},
+{id:'sy',t:'سيد الاستغفار',c:1,s:'البخاري — من قالها موقنًا بها فمات من يومه أو ليلته دخل الجنة',
+x:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ'},
+{id:'g',t:'فاطر السماوات',c:1,s:'الترمذي وأبو داود، وصححه الألباني',
+x:'اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ'},
+{id:'w',t:'العفو والعافية',c:1,s:'أبو داود وابن ماجه، وصححه الألباني',
+x:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي'},
+{id:'bd',t:'العافية في البدن والسمع والبصر',c:3,s:'أبو داود، وحسّنه الألباني',
+x:'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ'},
+{id:'bs',t:'بسم الله الذي لا يضر مع اسمه شيء',c:3,s:'أبو داود والترمذي — لم يضره شيء',
+x:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ'},
+{id:'r',t:'الرضا بالله ربًا',c:3,s:'أبو داود والترمذي وأحمد — كان حقًّا على الله أن يرضيه',
+x:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا'},
+{id:'fi',t:'فطرة الإسلام',c:1,s:'أحمد، وصححه الألباني',
+x:`${m?'أَصْبَحْنَا':'أَمْسَيْنَا'} عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ`},
+...(m?[]:[{id:'tm',t:'التعوذ بكلمات الله التامات (للمساء)',c:3,s:'مسلم — لم تضره حُمَة تلك الليلة',x:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ'}]),
+{id:'tl',t:'التهليل',c:10,s:'ورد التهليل في فضل الذكر؛ ومن قالها مئة مرة في اليوم كانت له عدل عشر رقاب (متفق عليه)',
+x:'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ'},
+{id:'sb',t:'التسبيح',c:100,s:'مسلم — من قالها حين يصبح وحين يمسي مئة مرة لم يأتِ أحد بأفضل مما جاء به إلا من قال مثله أو زاد',
+x:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ'}
+];
+const NOTE='ابدأ بالاستعاذة والبسملة، واقرأ بتدبّر ويقين ونية الشفاء، ثم انفث في كفّيك وامسح على موضع الألم أو على جسدك. يقرأ المسلم على نفسه أو على غيره. الشفاء بيد الله وحده، ولا يغني ذلك عن مراجعة الطبيب عند المرض.';
+const R=[
+{g:'الاستعاذة والفاتحة',id:'r0',t:'الاستعاذة',x:'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',c:3,s:'النحل: 98 — ﴿فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ﴾'},
+{id:'r1',t:'سورة الفاتحة',x:Q.fat,c:7,s:'البخاري ومسلم — رقى الصحابي بها اللديغ وأقرّه النبي صلى الله عليه وسلم'},
+{g:'آيات الحفظ والتحصين',id:'r2',t:'أول سورة البقرة',c:1,s:'البقرة: 1-5 — الشيطان ينفر من البيت الذي تُقرأ فيه سورة البقرة (مسلم)',
+x:'الم ۝ ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ ۝ الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ ۝ وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ ۝ أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ'},
+{id:'r3',t:'آية الكرسي',x:Q.kursi,c:3,s:'البقرة: 255 — من قرأها لم يزل عليه من الله حافظ ولا يقربه شيطان (البخاري)'},
+{id:'r4',t:'خواتيم سورة البقرة',x:Q.baq,c:1,s:'البقرة: 285-286 — من قرأهما في ليلة كفتاه (متفق عليه)'},
+{id:'r5',t:'آيات من سورة الأعراف',c:1,s:'الأعراف: 54-56',
+x:'إِنَّ رَبَّكُمُ اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي سِتَّةِ أَيَّامٍ ثُمَّ اسْتَوَىٰ عَلَى الْعَرْشِ يُغْشِي اللَّيْلَ النَّهَارَ يَطْلُبُهُ حَثِيثًا وَالشَّمْسَ وَالْقَمَرَ وَالنُّجُومَ مُسَخَّرَاتٍ بِأَمْرِهِ ۗ أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ ۗ تَبَارَكَ اللَّهُ رَبُّ الْعَالَمِينَ ۝ ادْعُوا رَبَّكُمْ تَضَرُّعًا وَخُفْيَةً ۚ إِنَّهُ لَا يُحِبُّ الْمُعْتَدِينَ ۝ وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا وَادْعُوهُ خَوْفًا وَطَمَعًا ۚ إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ'},
+{id:'r6',t:'آيات من سورة المؤمنون',c:1,s:'المؤمنون: 115-118',
+x:'أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ ۝ فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ ۖ لَا إِلَٰهَ إِلَّا هُوَ رَبُّ الْعَرْشِ الْكَرِيمِ ۝ وَمَن يَدْعُ مَعَ اللَّهِ إِلَٰهًا آخَرَ لَا بُرْهَانَ لَهُ بِهِ فَإِنَّمَا حِسَابُهُ عِندَ رَبِّهِ ۚ إِنَّهُ لَا يُفْلِحُ الْكَافِرُونَ ۝ وَقُل رَّبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ'},
+{id:'r7',t:'أول سورة الصافات',c:1,s:'الصافات: 1-10 — فيها حفظ السماء من كل شيطان مارد',
+x:'وَالصَّافَّاتِ صَفًّا ۝ فَالزَّاجِرَاتِ زَجْرًا ۝ فَالتَّالِيَاتِ ذِكْرًا ۝ إِنَّ إِلَٰهَكُمْ لَوَاحِدٌ ۝ رَّبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا وَرَبُّ الْمَشَارِقِ ۝ إِنَّا زَيَّنَّا السَّمَاءَ الدُّنْيَا بِزِينَةٍ الْكَوَاكِبِ ۝ وَحِفْظًا مِّن كُلِّ شَيْطَانٍ مَّارِدٍ ۝ لَّا يَسَّمَّعُونَ إِلَى الْمَلَإِ الْأَعْلَىٰ وَيُقْذَفُونَ مِن كُلِّ جَانِبٍ ۝ دُحُورًا ۖ وَلَهُمْ عَذَابٌ وَاصِبٌ ۝ إِلَّا مَنْ خَطِفَ الْخَطْفَةَ فَأَتْبَعَهُ شِهَابٌ ثَاقِبٌ'},
+{id:'r8',t:'خواتيم سورة الحشر',c:1,s:'الحشر: 21-24',
+x:'لَوْ أَنزَلْنَا هَٰذَا الْقُرْآنَ عَلَىٰ جَبَلٍ لَّرَأَيْتَهُ خَاشِعًا مُّتَصَدِّعًا مِّنْ خَشْيَةِ اللَّهِ ۚ وَتِلْكَ الْأَمْثَالُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُونَ ۝ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ ۝ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ ۝ هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ'},
+{g:'آيات إبطال السحر والكيد',id:'r9',t:'آيات إبطال السحر',c:3,s:'الأعراف: 117-122، يونس: 81-82، طه: 69 — آيات ذكرها أهل العلم في الرقية من السحر',
+x:'وَأَوْحَيْنَا إِلَىٰ مُوسَىٰ أَنْ أَلْقِ عَصَاكَ ۖ فَإِذَا هِيَ تَلْقَفُ مَا يَأْفِكُونَ ۝ فَوَقَعَ الْحَقُّ وَبَطَلَ مَا كَانُوا يَعْمَلُونَ ۝ فَغُلِبُوا هُنَالِكَ وَانقَلَبُوا صَاغِرِينَ ۝ وَأُلْقِيَ السَّحَرَةُ سَاجِدِينَ ۝ قَالُوا آمَنَّا بِرَبِّ الْعَالَمِينَ ۝ رَبِّ مُوسَىٰ وَهَارُونَ ❖ فَلَمَّا أَلْقَوْا قَالَ مُوسَىٰ مَا جِئْتُم بِهِ السِّحْرُ ۖ إِنَّ اللَّهَ سَيُبْطِلُهُ ۖ إِنَّ اللَّهَ لَا يُصْلِحُ عَمَلَ الْمُفْسِدِينَ ۝ وَيُحِقُّ اللَّهُ الْحَقَّ بِكَلِمَاتِهِ وَلَوْ كَرِهَ الْمُجْرِمُونَ ❖ وَأَلْقِ مَا فِي يَمِينِكَ تَلْقَفْ مَا صَنَعُوا ۖ إِنَّمَا صَنَعُوا كَيْدُ سَاحِرٍ ۖ وَلَا يُفْلِحُ السَّاحِرُ حَيْثُ أَتَىٰ'},
+{g:'سور التحصين',id:'r10',t:'سورة الكافرون',c:3,s:'أبو داود والترمذي — براءة من الشرك',
+x:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ ۝ وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ'},
+{id:'r11',t:'سورة الإخلاص',x:Q.ikh,c:3,s:'البخاري ومسلم — كان ينفث في كفيه بها وبالمعوذتين ويمسح بهما جسده'},
+{id:'r12',t:'سورة الفلق',x:Q.fal,c:3,s:'البخاري ومسلم'},
+{id:'r13',t:'سورة الناس',x:Q.nas,c:3,s:'البخاري ومسلم'},
+{g:'أدعية الرقية النبوية',id:'r14',t:'دعاء الشفاء',c:3,s:'البخاري ومسلم — من رقية النبي صلى الله عليه وسلم',
+x:'اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَاسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا'},
+{id:'r15',t:'رقية جبريل عليه السلام',c:3,s:'مسلم',
+x:'بِسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِسْمِ اللَّهِ أَرْقِيكَ'},
+{id:'r16',t:'رقية جبريل الثانية',c:3,s:'مسلم',
+x:'بِاسْمِ اللَّهِ يُبْرِيكَ، وَمِنْ كُلِّ دَاءٍ يَشْفِيكَ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ، وَمِنْ شَرِّ كُلِّ ذِي عَيْنٍ'},
+{id:'r17',t:'عند الألم في الجسد',c:7,s:'مسلم — يضع يده على موضع الألم ويقول: بسم الله ثلاثًا، ثم يقول هذا الدعاء سبع مرات',
+x:'أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ'},
+{id:'r18',t:'دعاء عيادة المريض',c:7,s:'أبو داود والترمذي، وصححه الألباني — من عاد مريضًا لم يحضر أجله فقال ذلك سبع مرات عافاه الله من ذلك المرض',
+x:'أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ'},
+{id:'r19',t:'تعويذ العين والهوام',c:3,s:'البخاري — كان النبي صلى الله عليه وسلم يعوّذ بها الحسن والحسين',
+x:'أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ، مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ'}
+];
+const TABS=[{k:'m',n:'الصباح',i:'☀️'},{k:'e',n:'المساء',i:'🌙'},{k:'q',n:'الرقية',i:'🛡️'},{k:'t',n:'السبحة',i:'📿'}];
+const day=new Date();const DK='adhkar-'+day.getFullYear()+'-'+(day.getMonth()+1)+'-'+day.getDate();
+let st={},tab=day.getHours()<15?'m':'e';
+try{st=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){st={}}
+function save(){try{localStorage.setItem(DK,JSON.stringify(st))}catch(e){}}
+const items=()=>tab==='q'?R:D(tab==='m');
+const key=i=>tab+':'+i.id;
+const left=i=>st[key(i)]===undefined?i.c:st[key(i)];
+function render(){
+ document.getElementById('tabs').innerHTML=TABS.map(t=>`<button class="${t.k===tab?'on':''}" data-t="${t.k}"><b>${t.i}</b><span>${t.n}</span></button>`).join('');
+ document.getElementById('moon').textContent=TABS.find(t=>t.k===tab).i;
+ document.querySelector('.bar').style.display=document.getElementById('prog').style.display=tab==='t'?'none':'';
+ if(tab==='t'){document.getElementById('note').innerHTML='';renderT();return}
+ document.getElementById('note').innerHTML=tab==='q'?`<div class="note">${NOTE}</div>`:'';
+ const L=items();
+ document.getElementById('list').innerHTML=L.map(i=>{const l=left(i);return (tab==='q'&&i.g?`<div class="grp">${i.g}</div>`:'')+`<div class="card ${l===0?'done':''}"><div class="ttl">${i.t}</div><div class="txt">${i.x}</div><div class="src">${i.s}</div><div class="row"><span class="src">التكرار: ${i.c}</span><button class="cnt" data-i="${i.id}">${l===0?'تم ✓':'متبقٍّ '+l}</button></div></div>`}).join('');
+ prog();
+}
+function prog(){
+ const L=items(),d=L.filter(i=>left(i)===0).length;
+ document.getElementById('bar').style.width=(100*d/L.length)+'%';
+ document.getElementById('prog').textContent='أُنجز '+d+' من '+L.length;
+}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');const t=b&&b.dataset.t;if(t){tab=t;render();window.scrollTo(0,0)}};
+document.getElementById('list').onclick=e=>{
+ const id=e.target.dataset.i;if(!id)return;
+ const i=items().find(x=>x.id===id),l=left(i);
+ if(l>0){st[key(i)]=l-1;save();render_card(e.target.closest('.card'),i)}
+};
+function render_card(c,i){const l=left(i);c.classList.toggle('done',l===0);c.querySelector('.cnt').textContent=l===0?'تم ✓':'متبقٍّ '+l;prog()}
+document.getElementById('reset').onclick=()=>{items().forEach(i=>delete st[key(i)]);save();render()};
+document.getElementById('theme').onclick=()=>{const r=document.documentElement,dk=getComputedStyle(r).colorScheme==='dark';r.setAttribute('data-theme',dk?'light':'dark')};
+const TS=[['سُبْحَانَ اللَّهِ',''],['الْحَمْدُ لِلَّهِ',''],['اللَّهُ أَكْبَرُ',''],['لَا إِلَهَ إِلَّا اللَّهُ',''],['أَسْتَغْفِرُ اللَّهَ',''],['لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','كنز من كنوز الجنة — متفق عليه'],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','متفق عليه'],['سُبْحَانَ اللَّهِ الْعَظِيمِ','كلمتان خفيفتان على اللسان، ثقيلتان في الميزان — متفق عليه'],['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ','']];
+function tsb(){if(!st.tsb)st.tsb={i:0,n:0,tot:0,tg:33};return st.tsb}
+function renderT(){
+ const s=tsb(),z=TS[s.i],C=339.3,o=document.querySelector('.strip'),sl=o?o.scrollLeft:0;
+ document.getElementById('list').innerHTML=`<div class="tp"><div class="strip">${TS.map((x,i)=>`<button class="chip ${i===s.i?'on':''}" onclick="setI(${i})">${x[0]}</button>`).join('')}</div><div class="zk">${z[0]}</div><div class="src zs">${z[1]||'&nbsp;'}</div><div class="tw"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="rb"/><circle id="tr" cx="60" cy="60" r="54" class="rp" style="stroke-dasharray:${C}" transform="rotate(-90 60 60)"/></svg><button class="tap" onclick="tap()"><span class="num" id="tn">0</span><span class="of">${s.tg?'من '+s.tg:'عدّ حر'}</span></button></div><div class="seg">${[33,99,100,0].map(n=>`<button class="${s.tg===n?'on':''}" onclick="setTg(${n})">${n||'بلا حدّ'}</button>`).join('')}</div><div class="tfoot"><span>إجمالي اليوم: <b id="tt">0</b></span><button class="chip" onclick="rst()">تصفير</button></div></div>`;
+ document.querySelector('.strip').scrollLeft=sl;upd();
+}
+function upd(){
+ const s=tsb();let r=s.tg?s.n%s.tg:0;if(s.tg&&s.n>0&&r===0)r=s.tg;
+ document.getElementById('tn').textContent=s.n;document.getElementById('tt').textContent=s.tot;
+ document.getElementById('tr').style.strokeDashoffset=s.tg?339.3*(1-r/s.tg):339.3;
+}
+let fs=1;try{fs=+localStorage.getItem('adhkar-fs')||1}catch(e){}
+function setFs(d){fs=Math.round(Math.min(1.5,Math.max(.8,fs+d))*10)/10;document.documentElement.style.setProperty('--fs',fs);try{localStorage.setItem('adhkar-fs',fs)}catch(e){}}
+setFs(0);
+function tap(){const s=tsb();s.n++;s.tot++;save();try{navigator.vibrate&&navigator.vibrate(s.tg&&s.n%s.tg===0?[80,60,80]:12)}catch(e){}upd()}
+function setI(i){const s=tsb();s.i=i;s.n=0;save();renderT()}
+function setTg(n){tsb().tg=n;save();renderT()}
+function rst(){tsb().n=0;save();renderT()}
+render();
+</script>
+</body>
+</html>
